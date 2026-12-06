@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moaz Adam — Full-Stack Web Developer | Next.js, TypeScript, PostgreSQL &amp; Python</title>
+  <meta name="description" content="Portfolio of Moaz Adam, a Full-Stack Web Developer building fast, secure, production-ready web applications with Next.js, TypeScript, PostgreSQL, and Python — from bilingual AR/EN storefronts and technical SEO/GEO to enterprise systems with Row-Level Security.">
+  <meta name="author" content="Moaz Adam">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0F5E59" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#181d23" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://moazadam.vercel.app/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Moaz Adam">
+  <meta property="og:title" content="Moaz Adam — Full-Stack Web Developer">
+  <meta property="og:description" content="Fast, secure, production-ready web applications: bilingual AR/EN interfaces, SEO/GEO storefronts, booking engines, and enterprise systems with PostgreSQL RLS.">
+  <meta property="og:url" content="https://moazadam.vercel.app/">
+  <meta property="og:image" content="https://moazadam.vercel.app/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ar_EG">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Moaz Adam — Full-Stack Web Developer">
+  <meta name="twitter:description" content="Full-Stack Web Developer specializing in Next.js, TypeScript, PostgreSQL, Python, bilingual AR/EN experiences, and Technical SEO &amp; GEO.">
+  <meta name="twitter:image" content="https://moazadam.vercel.app/assets/og-image.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Early theme & language bootstrap (prevents FOUC) -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('ma_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var savedLang = localStorage.getItem('ma_lang');
+        if (savedLang === 'ar') {
+          document.documentElement.setAttribute('lang', 'ar');
+          document.documentElement.setAttribute('dir', 'rtl');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./css/style.css">
+
+  <!-- Structured Data (JSON-LD for SEO & GEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://moazadam.vercel.app/#person",
+        "name": "Moaz Adam",
+        "jobTitle": "Full-Stack Web Developer",
+        "url": "https://moazadam.vercel.app/",
+        "email": "mailto:moaasadam3@gmail.com",
+        "sameAs": [
+          "https://github.com/MoaazAdam",
+          "https://wa.me/201017503813"
+        ],
+        "knowsAbout": [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "JavaScript",
+          "HTML5",
+          "CSS3",
+          "Tailwind CSS",
+          "Node.js",
+          "Python",
+          "PostgreSQL",
+          "Row-Level Security",
+          "Prisma",
+          "Technical SEO",
+          "Generative Engine Optimization",
+          "Bilingual RTL/LTR Interfaces",
+          "Vitest",
+          "Playwright"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://moazadam.vercel.app/#website",
+        "name": "Moaz Adam — Portfolio",
+        "url": "https://moazadam.vercel.app/",
+        "inLanguage": ["en", "ar"],
+        "publisher": { "@id": "https://moazadam.vercel.app/#person" }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://moazadam.vercel.app/#projects",
+        "name": "Featured Projects by Moaz Adam",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "Nezam — نظام",
+              "applicationCategory": "BusinessApplication",
+              "operatingSystem": "Web",
+              "url": "https://nezam-management.vercel.app",
+              "codeRepository": "https://github.com/MoaazAdam/nezam",
+              "description": "Bilingual (AR / EN) enterprise Client, Contract, HR, Asset, Request, Task, Compliance & Invoice Management System backed by PostgreSQL 17 FORCE RLS, Better Auth (TOTP 2FA), pg-boss workers, Playwright PDF exports, and ExcelJS.",
+              "author": { "@id": "https://moazadam.vercel.app/#person" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "WebApplication",
+              "name": "Rawnaq — رَونق",
+              "applicationCategory": "ShoppingApplication",
+              "operatingSystem": "Web",
+              "url": "https://rawnaq-store.vercel.app",
+              "codeRepository": "https://github.com/MoaazAdam/rawnaq-store",
+              "description": "Bilingual (AR / EN) full-stack e-commerce platform built with Next.js 15, TypeScript, Prisma, PostgreSQL & Cloudinary featuring Google OAuth, geofenced checkout, 2FA Email OTP admin dashboard, and Technical SEO & GEO.",
+              "author": { "@id": "https://moazadam.vercel.app/#person" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "WebApplication",
+              "name": "Shifaa Medical Center — مركز شفاء الطبي",
+              "applicationCategory": "MedicalApplication",
+              "operatingSystem": "Web",
+              "url": "https://shifaa-clinic-demo.vercel.app",
+              "codeRepository": "https://github.com/MoaazAdam/Shifaa-clinic",
+              "description": "Bilingual (AR / EN) medical clinic appointment booking and reception management system with real-time time-slot engine, database-level double-booking prevention, Google-authenticated patient portal, and 2FA admin dashboard.",
+              "author": { "@id": "https://moazadam.vercel.app/#person" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "WebApplication",
+              "name": "Adam Estates",
+              "applicationCategory": "RealEstateApplication",
+              "operatingSystem": "Web",
+              "url": "https://adam-estates.vercel.app",
+              "codeRepository": "https://github.com/MoaazAdam/adam-estates",
+              "description": "Luxury real estate landing page built with semantic HTML5, CSS3 & Vanilla ES6+ JavaScript featuring interactive unit showcase, real-time installment calculator, single-page SEO & GEO, and WebP picture optimization.",
+              "author": { "@id": "https://moazadam.vercel.app/#person" }
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content" data-i18n="skipToContent">Skip to main content</a>
+
+  <!-- Top scroll progress indicator -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#hero" aria-label="Moaz Adam — Home">
+        <svg class="brand__mark" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="currentColor" class="brand__mark-bg"/>
+          <path d="M18 45V19h5.4L32 34.2L40.6 19H46v26h-5.4V28.4L33.3 41.5h-2.6L23.4 28.4V45H18z" fill="var(--bg-canvas)"/>
+        </svg>
+        <span class="brand__name" data-i18n="brandName">Moaz Adam</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation" data-i18n-aria-label="navAriaLabel">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="#about" data-i18n="navAbout">About</a></li>
+          <li><a class="site-nav__link" href="#services" data-i18n="navServices">Services</a></li>
+          <li><a class="site-nav__link" href="#projects" data-i18n="navProjects">Projects</a></li>
+          <li><a class="site-nav__link" href="#stack" data-i18n="navStack">Stack</a></li>
+          <li><a class="site-nav__link" href="#contact" data-i18n="navContact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn lang-toggle" id="lang-toggle" aria-label="Switch language to Arabic" title="Switch language">
+          <span class="lang-toggle__label" id="lang-toggle-label">AR</span>
+        </button>
+
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle theme">
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <div class="mobile-drawer__backdrop" id="mobile-drawer-backdrop"></div>
+    <div class="mobile-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="mobile-drawer-title">
+      <div class="mobile-drawer__head">
+        <span class="brand__name" id="mobile-drawer-title" data-i18n="brandName">Moaz Adam</span>
+        <button type="button" class="icon-btn" id="menu-close" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-drawer__nav" aria-label="Mobile navigation">
+        <a class="mobile-drawer__link" href="#about" data-i18n="navAbout">About</a>
+        <a class="mobile-drawer__link" href="#services" data-i18n="navServices">Services</a>
+        <a class="mobile-drawer__link" href="#projects" data-i18n="navProjects">Projects</a>
+        <a class="mobile-drawer__link" href="#stack" data-i18n="navStack">Stack</a>
+        <a class="mobile-drawer__link" href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
+      <div class="mobile-drawer__footer">
+        <a class="btn btn--primary btn--full" href="https://wa.me/201017503813" target="_blank" rel="noopener noreferrer" data-i18n="heroCtaWhatsapp">WhatsApp Me</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- 1. HERO -->
+    <section class="hero" id="hero">
+      <div class="hero__grid-bg" aria-hidden="true"></div>
+      <div class="container hero__layout">
+        <div class="hero__content">
+          <div class="hero__eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="heroRole">Full-Stack Web Developer</span>
+          </div>
+
+          <h1 class="hero__title">
+            <span data-i18n="heroName">Moaz Adam</span>
+            <span class="hero__subtitle-rotator" aria-live="polite">
+              <span class="hero__rotator-prefix" data-i18n="heroFocusPrefix">Focus:</span>
+              <span class="hero__rotator-text" id="hero-rotator-text">Enterprise Systems &amp; PostgreSQL RLS</span>
+            </span>
+          </h1>
+
+          <p class="hero__lead" data-i18n="heroLead">
+            I build fast, secure, and production-ready web applications with Next.js, TypeScript, JavaScript, HTML, CSS, PostgreSQL, and Python — from bilingual AR/EN storefronts and technical SEO/GEO to enterprise management platforms.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#projects">
+              <span data-i18n="heroCtaProjects">View Projects</span>
+              <svg class="btn__icon btn__icon--flip" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <a class="btn btn--secondary" href="https://wa.me/201017503813" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              <span data-i18n="heroCtaWhatsapp">WhatsApp Me</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Architectural Engineering Blueprint Card -->
+        <aside class="hero-blueprint" aria-label="Core engineering architecture">
+          <div class="hero-blueprint__header">
+            <span class="mono-tag" data-i18n="blueprintLabel">ARCHITECTURE · STACK</span>
+            <span class="hero-blueprint__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+          </div>
+          <div class="hero-blueprint__grid">
+            <div class="blueprint-node">
+              <span class="blueprint-node__index">01</span>
+              <h2 class="blueprint-node__title" data-i18n="bpFrontendTitle">Bilingual UI</h2>
+              <p class="blueprint-node__meta" data-i18n="bpFrontendDesc">Next.js · React · TypeScript · RTL/LTR</p>
+            </div>
+            <div class="blueprint-node">
+              <span class="blueprint-node__index">02</span>
+              <h2 class="blueprint-node__title" data-i18n="bpDataTitle">Data &amp; Security</h2>
+              <p class="blueprint-node__meta" data-i18n="bpDataDesc">PostgreSQL FORCE RLS · Prisma · 2FA</p>
+            </div>
+            <div class="blueprint-node">
+              <span class="blueprint-node__index">03</span>
+              <h2 class="blueprint-node__title" data-i18n="bpSeoTitle">SEO &amp; GEO</h2>
+              <p class="blueprint-node__meta" data-i18n="bpSeoDesc">JSON-LD · hreflang · llms.txt · WebP</p>
+            </div>
+            <div class="blueprint-node">
+              <span class="blueprint-node__index">04</span>
+              <h2 class="blueprint-node__title" data-i18n="bpQaTitle">Workers &amp; QA</h2>
+              <p class="blueprint-node__meta" data-i18n="bpQaDesc">pg-boss · Vitest · Playwright · Docker</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow" data-i18n="aboutEyebrow">About</span>
+          <h2 class="section-title" data-i18n="aboutTitle">Engineering web products from database schema to pixel-accurate UI.</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-bio reveal">
+            <p data-i18n="aboutP1">
+              I'm Moaz Adam, a Full-Stack Web Developer focused on building reliable, maintainable, and production-ready web applications. My work spans clean static experiences in semantic HTML5, CSS3, and Vanilla ES6+ JavaScript as well as full-stack TypeScript platforms powered by Next.js, PostgreSQL, Prisma, and Python.
+            </p>
+            <p data-i18n="aboutP2">
+              Whether architecting a multi-module enterprise system with PostgreSQL Row-Level Security and background workers or crafting a high-converting bilingual storefront with Technical SEO and GEO, I prioritize security, clarity, and measurable engineering rigor.
+            </p>
+          </div>
+
+          <div class="about-pillars">
+            <article class="pillar-card reveal">
+              <h3 class="pillar-card__title" data-i18n="pillar1Title">Bilingual RTL / LTR Craft</h3>
+              <p class="pillar-card__desc" data-i18n="pillar1Desc">Seamless Arabic and English experiences with logical CSS layouts, deterministic URLs, and paired typography.</p>
+            </article>
+            <article class="pillar-card reveal">
+              <h3 class="pillar-card__title" data-i18n="pillar2Title">Database-Level Security</h3>
+              <p class="pillar-card__desc" data-i18n="pillar2Desc">PostgreSQL FORCE RLS, TOTP &amp; Email OTP 2FA, Google OAuth 2.0, field-level encryption, and rate limiting.</p>
+            </article>
+            <article class="pillar-card reveal">
+              <h3 class="pillar-card__title" data-i18n="pillar3Title">Technical SEO &amp; GEO</h3>
+              <p class="pillar-card__desc" data-i18n="pillar3Desc">Schema.org JSON-LD graphs, canonical/hreflang routing, dynamic sitemaps, robots.txt, and llms.txt.</p>
+            </article>
+            <article class="pillar-card reveal">
+              <h3 class="pillar-card__title" data-i18n="pillar4Title">Automated Testing &amp; Ops</h3>
+              <p class="pillar-card__desc" data-i18n="pillar4Desc">Unit, integration, and E2E test suites with Vitest and Playwright alongside background workers and CI/CD.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SERVICES (WHAT I BUILD) -->
+    <section class="section section--tinted" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow" data-i18n="servicesEyebrow">What I Build</span>
+          <h2 class="section-title" data-i18n="servicesTitle">End-to-end capabilities built for real-world production.</h2>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="14" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+              </svg>
+            </div>
+            <h3 class="service-card__title" data-i18n="srv1Title">Enterprise &amp; Management Systems</h3>
+            <p class="service-card__desc" data-i18n="srv1Desc">End-to-end business platforms covering clients, contracts, HR, assets, compliance, tasks, and invoicing — backed by PostgreSQL Row-Level Security (FORCE RLS), pg-boss background workers, and PDF/Excel reporting.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+                <path d="M3 6h18"/>
+                <path d="M16 10a4 4 0 0 1-8 0"/>
+              </svg>
+            </div>
+            <h3 class="service-card__title" data-i18n="srv2Title">E-Commerce &amp; Booking Platforms</h3>
+            <p class="service-card__desc" data-i18n="srv2Desc">Full-stack online storefronts and real-time appointment scheduling engines featuring transactional double-booking prevention, geofenced delivery validation, and 2FA-secured admin dashboards.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+                <path d="M11 8v6M8 11h6"/>
+              </svg>
+            </div>
+            <h3 class="service-card__title" data-i18n="srv3Title">Technical SEO &amp; GEO (AI-Search)</h3>
+            <p class="service-card__desc" data-i18n="srv3Desc">Deterministic bilingual URL routing, hreflang and canonical tags, JSON-LD (Schema.org) structured data, dynamic sitemap.xml, robots.txt, llms.txt, and WebP media optimization.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m5 8 6 6"/>
+                <path d="m4 14 6-6 2-3"/>
+                <path d="M2 5h12"/>
+                <path d="M7 2h1"/>
+                <path d="m22 22-5-10-5 10"/>
+                <path d="M14 18h6"/>
+              </svg>
+            </div>
+            <h3 class="service-card__title" data-i18n="srv4Title">Bilingual (AR / EN) &amp; RTL / LTR</h3>
+            <p class="service-card__desc" data-i18n="srv4Desc">Seamless multi-language interfaces crafted with Next.js App Router, next-intl, React, and Tailwind CSS v4 — or pure logical CSS for zero-dependency static builds.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+            <h3 class="service-card__title" data-i18n="srv5Title">Security, Auth &amp; Quality Assurance</h3>
+            <p class="service-card__desc" data-i18n="srv5Desc">Google OAuth, Better Auth, TOTP &amp; Email OTP 2FA, field-level encryption, rate limiting, and automated unit, integration, and E2E testing with Vitest and Playwright.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FEATURED PROJECTS -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="projects-head reveal">
+          <div class="section-head">
+            <span class="section-eyebrow" data-i18n="projectsEyebrow">Featured Projects</span>
+            <h2 class="section-title" data-i18n="projectsTitle">Selected production systems &amp; web platforms.</h2>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter projects by category" data-i18n-aria-label="filterAriaLabel">
+            <button type="button" class="filter-btn is-active" data-filter="all" data-i18n="filterAll">All (4)</button>
+            <button type="button" class="filter-btn" data-filter="enterprise" data-i18n="filterEnterprise">Enterprise</button>
+            <button type="button" class="filter-btn" data-filter="commerce" data-i18n="filterCommerce">E-Commerce &amp; Booking</button>
+            <button type="button" class="filter-btn" data-filter="landing" data-i18n="filterLanding">Landing &amp; SEO</button>
+          </div>
+        </div>
+
+        <div class="projects-list">
+          <!-- Project 1: Nezam -->
+          <article class="project-card reveal" data-category="enterprise">
+            <div class="project-card__media">
+              <div class="browser-frame">
+                <div class="browser-frame__bar">
+                  <div class="browser-frame__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <span class="browser-frame__url">nezam-management.vercel.app</span>
+                  <div class="view-switcher" role="group" aria-label="Switch Nezam preview">
+                    <button type="button" class="view-btn is-active" data-project="nezam" data-view="primary" data-i18n="viewDashboard">Dashboard</button>
+                    <button type="button" class="view-btn" data-project="nezam" data-view="secondary" data-i18n="viewInvoices">Invoices</button>
+                  </div>
+                </div>
+                <div class="browser-frame__viewport">
+                  <picture class="project-preview is-active" data-preview="nezam-primary">
+                    <source srcset="./assets/images/nezam-dashboard.webp" type="image/webp">
+                    <img src="./assets/images/nezam-dashboard.png" alt="Nezam bilingual enterprise dashboard showing financial KPIs, contract fill rates, and invoice aging" width="1200" height="960" loading="lazy" decoding="async">
+                  </picture>
+                  <picture class="project-preview" data-preview="nezam-secondary">
+                    <source srcset="./assets/images/nezam-invoices.webp" type="image/webp">
+                    <img src="./assets/images/nezam-invoices.png" alt="Nezam invoices and payments management screen" width="1200" height="675" loading="lazy" decoding="async">
+                  </picture>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="category-tag" data-i18n="p1Category">Enterprise Management · AR / EN</span>
+              </div>
+              <h3 class="project-card__title" data-i18n="p1Title">Nezam — نظام</h3>
+              <p class="project-card__desc" data-i18n="p1Desc">
+                A bilingual enterprise Client, Contract, HR, Asset/Unit, Request, Task, Compliance, and Invoice Management System engineered for strict multi-role isolation and automated background operations.
+              </p>
+              <ul class="project-card__features">
+                <li data-i18n="p1Feat1">PostgreSQL 17 FORCE RLS isolation with transaction-local session context and append-only audit logs.</li>
+                <li data-i18n="p1Feat2">Better Auth with mandatory TOTP 2FA for privileged roles, AES-256-GCM field encryption, and blind indexes.</li>
+                <li data-i18n="p1Feat3">pg-boss worker queues for alerts, SMTP mail, Playwright PDF exports, and ExcelJS reporting.</li>
+                <li data-i18n="p1Feat4">Verified by Vitest RLS/business-rule suites and Playwright E2E journeys across 4 viewports.</li>
+              </ul>
+              <ul class="chip-list" aria-label="Tech stack">
+                <li class="chip">Next.js 16</li>
+                <li class="chip">TypeScript</li>
+                <li class="chip">PostgreSQL 17 (RLS)</li>
+                <li class="chip">Prisma 7</li>
+                <li class="chip">Better Auth (TOTP)</li>
+                <li class="chip">pg-boss</li>
+                <li class="chip">Playwright</li>
+                <li class="chip">ExcelJS</li>
+              </ul>
+              <div class="project-card__actions">
+                <a class="btn btn--primary btn--sm" href="https://nezam-management.vercel.app" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="liveDemo">Live Demo</span>
+                  <svg class="btn__icon btn__icon--flip" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </a>
+                <a class="btn btn--outline btn--sm" href="https://github.com/MoaazAdam/nezam" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-2.16c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15v3.19c0 .3.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                  <span data-i18n="githubRepo">GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Rawnaq -->
+          <article class="project-card reveal" data-category="commerce">
+            <div class="project-card__media">
+              <div class="browser-frame">
+                <div class="browser-frame__bar">
+                  <div class="browser-frame__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <span class="browser-frame__url">rawnaq-store.vercel.app</span>
+                  <div class="view-switcher" role="group" aria-label="Switch Rawnaq preview">
+                    <button type="button" class="view-btn is-active" data-project="rawnaq" data-view="primary" data-i18n="viewStorefront">Storefront</button>
+                    <button type="button" class="view-btn" data-project="rawnaq" data-view="secondary" data-i18n="viewAdmin">Admin</button>
+                  </div>
+                </div>
+                <div class="browser-frame__viewport">
+                  <picture class="project-preview is-active" data-preview="rawnaq-primary">
+                    <source srcset="./assets/images/rawnaq-storefront.webp" type="image/webp">
+                    <img src="./assets/images/rawnaq-storefront.png" alt="Rawnaq bilingual e-commerce storefront with department filters, swatches, and product cards" width="1200" height="800" loading="lazy" decoding="async">
+                  </picture>
+                  <picture class="project-preview" data-preview="rawnaq-secondary">
+                    <source srcset="./assets/images/rawnaq-admin.webp" type="image/webp">
+                    <img src="./assets/images/rawnaq-admin.png" alt="Rawnaq admin dashboard with order and product management" width="1200" height="800" loading="lazy" decoding="async">
+                  </picture>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="category-tag" data-i18n="p2Category">E-Commerce &amp; SEO/GEO · AR / EN</span>
+              </div>
+              <h3 class="project-card__title" data-i18n="p2Title">Rawnaq — رَونق</h3>
+              <p class="project-card__desc" data-i18n="p2Desc">
+                A bilingual full-stack e-commerce platform combining Google-authenticated customer order management, geofenced checkout, a 2FA Email OTP admin portal, and comprehensive Technical SEO &amp; GEO.
+              </p>
+              <ul class="project-card__features">
+                <li data-i18n="p2Feat1">Google Auth (OAuth 2.0) customer sign-in with account-linked orders, editing, and cancellation.</li>
+                <li data-i18n="p2Feat2">Admin portal protected by bcryptjs + HMAC-signed 2FA Email OTP and independent AR/EN switcher.</li>
+                <li data-i18n="p2Feat3">Geofenced delivery validation, Cloudinary StorageAdapter, and multi-size/swatch catalog filtering.</li>
+                <li data-i18n="p2Feat4">Deterministic bilingual routing, hreflang/canonical, JSON-LD schemas, dynamic sitemap.xml, and /llms.txt.</li>
+              </ul>
+              <ul class="chip-list" aria-label="Tech stack">
+                <li class="chip">Next.js 15</li>
+                <li class="chip">TypeScript</li>
+                <li class="chip">Tailwind CSS v4</li>
+                <li class="chip">PostgreSQL</li>
+                <li class="chip">Prisma</li>
+                <li class="chip">Cloudinary</li>
+                <li class="chip">Google OAuth</li>
+                <li class="chip">Vitest</li>
+              </ul>
+              <div class="project-card__actions">
+                <a class="btn btn--primary btn--sm" href="https://rawnaq-store.vercel.app" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="liveDemo">Live Demo</span>
+                  <svg class="btn__icon btn__icon--flip" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </a>
+                <a class="btn btn--outline btn--sm" href="https://github.com/MoaazAdam/rawnaq-store" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-2.16c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15v3.19c0 .3.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                  <span data-i18n="githubRepo">GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Shifaa Medical Center -->
+          <article class="project-card reveal" data-category="commerce">
+            <div class="project-card__media">
+              <div class="browser-frame">
+                <div class="browser-frame__bar">
+                  <div class="browser-frame__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <span class="browser-frame__url">shifaa-clinic-demo.vercel.app</span>
+                  <div class="view-switcher" role="group" aria-label="Switch Shifaa preview">
+                    <button type="button" class="view-btn is-active" data-project="shifaa" data-view="primary" data-i18n="viewPortal">Patient Portal</button>
+                    <button type="button" class="view-btn" data-project="shifaa" data-view="secondary" data-i18n="viewBooking">Slot Booking</button>
+                  </div>
+                </div>
+                <div class="browser-frame__viewport">
+                  <picture class="project-preview is-active" data-preview="shifaa-primary">
+                    <source srcset="./assets/images/shifaa-home.webp" type="image/webp">
+                    <img src="./assets/images/shifaa-home.png" alt="Shifaa Medical Center patient landing page with specialties and instant booking steps" width="1200" height="800" loading="lazy" decoding="async">
+                  </picture>
+                  <picture class="project-preview" data-preview="shifaa-secondary">
+                    <source srcset="./assets/images/shifaa-booking.webp" type="image/webp">
+                    <img src="./assets/images/shifaa-booking.png" alt="Shifaa Medical Center doctor profile and real-time slot booking interface" width="1200" height="800" loading="lazy" decoding="async">
+                  </picture>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="category-tag" data-i18n="p3Category">Healthcare Booking · AR / EN</span>
+              </div>
+              <h3 class="project-card__title" data-i18n="p3Title">Shifaa Medical Center — مركز شفاء الطبي</h3>
+              <p class="project-card__desc" data-i18n="p3Desc">
+                A bilingual medical clinic appointment booking and reception management system engineered around a real-time slot engine, transactional double-booking prevention, and a 2FA-secured staff portal.
+              </p>
+              <ul class="project-card__features">
+                <li data-i18n="p3Feat1">Real-time time-slot engine respecting active shift hours, slot durations, and blocked dates.</li>
+                <li data-i18n="p3Feat2">Database-level double-booking prevention via transactional activeSlotKey unique lock.</li>
+                <li data-i18n="p3Feat3">Google-authenticated patient portal for booking, rescheduling, and cancelling visits.</li>
+                <li data-i18n="p3Feat4">Reception &amp; admin dashboard with 2FA Email OTP, walk-in booking, and Vitest test coverage.</li>
+              </ul>
+              <ul class="chip-list" aria-label="Tech stack">
+                <li class="chip">Next.js 15</li>
+                <li class="chip">TypeScript</li>
+                <li class="chip">Tailwind CSS v4</li>
+                <li class="chip">PostgreSQL</li>
+                <li class="chip">Prisma</li>
+                <li class="chip">Zod</li>
+                <li class="chip">Nodemailer</li>
+                <li class="chip">Vitest</li>
+              </ul>
+              <div class="project-card__actions">
+                <a class="btn btn--primary btn--sm" href="https://shifaa-clinic-demo.vercel.app" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="liveDemo">Live Demo</span>
+                  <svg class="btn__icon btn__icon--flip" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </a>
+                <a class="btn btn--outline btn--sm" href="https://github.com/MoaazAdam/Shifaa-clinic" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-2.16c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15v3.19c0 .3.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                  <span data-i18n="githubRepo">GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: Adam Estates -->
+          <article class="project-card reveal" data-category="landing">
+            <div class="project-card__media">
+              <div class="browser-frame">
+                <div class="browser-frame__bar">
+                  <div class="browser-frame__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <span class="browser-frame__url">adam-estates.vercel.app</span>
+                  <div class="view-switcher" role="group" aria-label="Switch Adam Estates preview">
+                    <button type="button" class="view-btn is-active" data-project="adam" data-view="primary" data-i18n="viewHero">Hero &amp; KPIs</button>
+                    <button type="button" class="view-btn" data-project="adam" data-view="secondary" data-i18n="viewUnits">Units Showcase</button>
+                  </div>
+                </div>
+                <div class="browser-frame__viewport">
+                  <picture class="project-preview is-active" data-preview="adam-primary">
+                    <source srcset="./assets/images/adam-hero.webp" type="image/webp">
+                    <img src="./assets/images/adam-hero.png" alt="Adam Estates luxury real estate landing page hero and KPI strip" width="1200" height="800" loading="lazy" decoding="async">
+                  </picture>
+                  <picture class="project-preview" data-preview="adam-secondary">
+                    <source srcset="./assets/images/adam-units.webp" type="image/webp">
+                    <img src="./assets/images/adam-units.png" alt="Adam Estates interactive residential units showcase with category filters" width="1200" height="800" loading="lazy" decoding="async">
+                  </picture>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="category-tag" data-i18n="p4Category">Static Web &amp; SEO/GEO · Zero-Dependency</span>
+              </div>
+              <h3 class="project-card__title" data-i18n="p4Title">Adam Estates</h3>
+              <p class="project-card__desc" data-i18n="p4Desc">
+                A zero-dependency luxury real estate landing page crafted with pure semantic HTML5, CSS3, and modular ES6+ Vanilla JavaScript — engineered for instant static deployment and high-converting lead capture.
+              </p>
+              <ul class="project-card__features">
+                <li data-i18n="p4Feat1">Interactive unit showcase with category filter tabs, accessible detail modal, and direct plan linking.</li>
+                <li data-i18n="p4Feat2">Real-time installment calculator (price, down payment, duration, monthly/quarterly toggle) synced to booking.</li>
+                <li data-i18n="p4Feat3">Single-page SEO &amp; GEO with JSON-LD @graph, image sitemap.xml, robots.txt, and llms.txt.</li>
+                <li data-i18n="p4Feat4">WebP &lt;picture&gt; optimization, IntersectionObserver counters, and client-side mobile validation.</li>
+              </ul>
+              <ul class="chip-list" aria-label="Tech stack">
+                <li class="chip">HTML5</li>
+                <li class="chip">CSS3</li>
+                <li class="chip">Vanilla JS (ES6+)</li>
+                <li class="chip">JSON-LD @graph</li>
+                <li class="chip">WebP</li>
+                <li class="chip">SEO &amp; GEO</li>
+              </ul>
+              <div class="project-card__actions">
+                <a class="btn btn--primary btn--sm" href="https://adam-estates.vercel.app" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="liveDemo">Live Demo</span>
+                  <svg class="btn__icon btn__icon--flip" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </a>
+                <a class="btn btn--outline btn--sm" href="https://github.com/MoaazAdam/adam-estates" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-2.16c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15v3.19c0 .3.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                  <span data-i18n="githubRepo">GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TECH STACK -->
+    <section class="section section--tinted" id="stack">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow" data-i18n="stackEyebrow">Tech Stack</span>
+          <h2 class="section-title" data-i18n="stackTitle">Tools &amp; technologies I ship with.</h2>
+        </div>
+
+        <div class="stack-groups">
+          <!-- Frontend & UI -->
+          <div class="stack-group reveal">
+            <h3 class="stack-group__title" data-i18n="stackGroup1">Frontend &amp; UI</h3>
+            <ul class="stack-items">
+              <li class="stack-item">
+                <svg class="stack-item__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 3h16l-1.5 15.5L12 21l-6.5-2.5L4 3z"/><path d="M8 8h8l-.5 4H9l.3 3 2.7.8 2.7-.8.2-1.8"/></svg>
+                <span>HTML5</span>
+              </li>
+              <li class="stack-item">
+                <svg class="stack-item__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 3h16l-1.5 15.5L12 21l-6.5-2.5L4 3z"/><path d="M8.5 8h7l-.3 3.5H9.5m-.2 3.5 2.7.8 2.7-.8.3-3.5"/></svg>
+                <span>CSS3</span>
+              </li>
+              <li class="stack-item">
+                <svg class="stack-item__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 6c-2.7 0-4.3 1.3-5 4 1-1.3 2.2-1.8 3.5-1.5.8.2 1.3.7 1.9 1.3 1 1 2.1 2.2 4.6 2.2 2.7 0 4.3-1.3 5-4-1 1.3-2.2 1.8-3.5 1.5-.8-.2-1.3-.7-1.9-1.3C15.6 7.2 14.5 6 12 6Zm-5 6c-2.7 0-4.3 1.3-5 4 1-1.3 2.2-1.8 3.5-1.5.8.2 1.3.7 1.9 1.3 1 1 2.1 2.2 4.6 2.2 2.7 0 4.3-1.3 5-4-1 1.3-2.2 1.8-3.5 1.5-.8-.2-1.3-.7-1.9-1.3-1-1-2.1-2.2-4.6-2.2Z"/></svg>
+                <span>Tailwind CSS</span>
+              </li>
+              <li class="stack-item">
+                <svg class="stack-item__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M10 15v-4m4 4c0 1.2 1.2 1.5 2.2 1.2.8-.2 1.1-.9.9-1.5-.3-.8-2.6-.9-2.9-1.9-.2-.8.4-1.5 1.4-1.5.9 0 1.5.4 1.8 1"/></svg>
+                <span>JavaScript</span>
+              </li>
+              <li class="stack-item">
+                <svg class="stack-item__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 11h4m-2 0v5.5m4.5-.5c.5.5 1.2.7 2 .5.9-.2 1.3-.9 1-1.6-.3-.7-2.4-.9-2.7-1.8-.2-.8.4-1.4 1.3-1.4.8 0 1.4.3 1.8.8"/></svg>
+                <span>TypeScript</span>
+              </li>
+              <li class="stack-item">
+                <svg class="stack-item__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="3.8"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(120 12 12)"/></svg>
+                <span>React</span>
+              </li>
+              <li class="stack-item">
+                <svg class="stack-item__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 15.5v-7l7.5 9.5M15 8.5v4.5"/></svg>
+                <span>Next.js</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Backend, Database & Storage -->
+          <div class="stack-group reveal">
+            <h3 class="stack-group__title" data-i18n="stackGroup2">Backend, Database &amp; Storage</h3>
+            <ul class="stack-items">
+              <li class="stack-item">
+                <svg class="stack-item__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2.5 20.5 7.4v9.2L12 21.5l-8.5-4.9V7.4L12 2.5z"/><path d="M9 14.5V9.5l6 5V9.5"/></svg>
+                <span>Node.js</span>
+              </li>
+              <li class="stack-item">
+                <svg class="stack-item__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3c-3 0-4 1.3-4 3v2h4v1H6.5C4.6 9 3 10.4 3 12.5S4.6 16 6.5 16H8v-2c0-1.7 1.3-3 3-3h4c1.1 0 2-.9 2-2V6c0-1.7-1.4-3-5-3z"/><path d="M12 21c3 0 4-1.3 4-3v-2h-4v-1h5.5c1.9 0 3.5-1.4 3.5-3.5S19.4 8 17.5 8H16v2c0 1.7-1.3 3-3 3H9c-1.1 0-2 .9-2 2v3c0 1.7 1.4 3 5 3z"/></svg>
+                <span>Python</span>
+              </li>
+              <li class="stack-item">
+                <svg class="stack-item__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h4l2-5 4 10 2-5h4"/></svg>
+                <span>REST APIs</span>
+              </li>
+              <li class="stack-item">
+                <svg class="stack-item__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6"/><path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/></svg>
+                <span>PostgreSQL</span>
+              </li>
+              <li class="stack-item">
+                <svg class="stack-item__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 4 19l8 2 8-2L12 3z"/><path d="M12 3v18"/></svg>
+                <span>Prisma</span>
+              </li>
+              <li class="stack-item">
+                <svg class="stack-item__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6.5 18a4.5 4.5 0 0 1-.4-8.98A6 6 0 0 1 17.7 8a4 4 0 0 1 .8 7.92"/><path d="M12 12v8m-3-3 3-3 3 3"/></svg>
+                <span>Cloudinary</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Testing, DevOps & Deployment -->
+          <div class="stack-group reveal">
+            <h3 class="stack-group__title" data-i18n="stackGroup3">Testing, DevOps &amp; Deployment</h3>
+            <ul class="stack-items">
+              <li class="stack-item">
+                <svg class="stack-item__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+                <span>Vitest</span>
+              </li>
+              <li class="stack-item">
+                <svg class="stack-item__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6c0-1.1 3.6-2 8-2s8 .9 8 2v6c0 4.4-3.6 8-8 8s-8-3.6-8-8V6z"/><path d="M9 11h.01M15 11h.01M9.5 15c1.5 1 3.5 1 5 0"/></svg>
+                <span>Playwright</span>
+              </li>
+              <li class="stack-item">
+                <svg class="stack-item__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 14h14.5c2 0 3.5-1.2 4-3-1-.5-2.2-.4-3 .2-.3-1.2-1.2-2-2.5-2.2"/><path d="M7 11h3v3H7zM11 11h3v3h-3zM11 7h3v3h-3z"/></svg>
+                <span>Docker</span>
+              </li>
+              <li class="stack-item">
+                <svg class="stack-item__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="12" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.5 6h5a2 2 0 0 1 2 2v1.5M8.5 18h5a2 2 0 0 0 2-2v-1.5"/></svg>
+                <span>GitHub Actions</span>
+              </li>
+              <li class="stack-item">
+                <svg class="stack-item__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4 3 20h18L12 4z"/></svg>
+                <span>Vercel</span>
+              </li>
+              <li class="stack-item">
+                <svg class="stack-item__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="18" cy="12" r="2"/><path d="M12 8v8M12 8l4.5 2.8"/></svg>
+                <span>Git</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT (Links Only, No Form) -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-card__content">
+            <span class="section-eyebrow" data-i18n="contactEyebrow">Get in Touch</span>
+            <h2 class="contact-card__title" data-i18n="contactTitle">Looking to collaborate on a project or build a custom web application?</h2>
+            <p class="contact-card__desc" data-i18n="contactDesc">
+              Reach out directly via WhatsApp, Email, or inspect my repositories on GitHub.
+            </p>
+          </div>
+
+          <div class="contact-card__links">
+            <a class="contact-link contact-link--whatsapp" href="https://wa.me/201017503813" target="_blank" rel="noopener noreferrer">
+              <div class="contact-link__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              </div>
+              <div class="contact-link__text">
+                <span class="contact-link__label" data-i18n="contactWhatsappLabel">WhatsApp</span>
+                <span class="contact-link__value" dir="ltr">+20 101 750 3813</span>
+              </div>
+              <svg class="contact-link__arrow btn__icon--flip" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+
+            <div class="contact-link-group">
+              <a class="contact-link" href="mailto:moaasadam3@gmail.com">
+                <div class="contact-link__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </div>
+                <div class="contact-link__text">
+                  <span class="contact-link__label" data-i18n="contactEmailLabel">Email</span>
+                  <span class="contact-link__value" dir="ltr">moaasadam3@gmail.com</span>
+                </div>
+              </a>
+              <button type="button" class="copy-email-btn" id="copy-email-btn" aria-label="Copy email address moaasadam3@gmail.com">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span data-i18n="copyEmail">Copy</span>
+              </button>
+            </div>
+
+            <a class="contact-link" href="https://github.com/MoaazAdam" target="_blank" rel="noopener noreferrer">
+              <div class="contact-link__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-2.16c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15v3.19c0 .3.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              </div>
+              <div class="contact-link__text">
+                <span class="contact-link__label" data-i18n="contactGithubLabel">GitHub</span>
+                <span class="contact-link__value" dir="ltr">github.com/MoaazAdam</span>
+              </div>
+              <svg class="contact-link__arrow btn__icon--flip" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__copy" data-i18n="footerCopy">&copy; 2026 Moaz Adam. All rights reserved.</p>
+      <a class="back-to-top" href="#top" aria-label="Back to top">
+        <span data-i18n="backToTop">Back to top</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+    <span id="toast-message">Email copied to clipboard</span>
+  </div>
+
+  <script src="./js/main.js" defer></script>
+</body>
+</html>

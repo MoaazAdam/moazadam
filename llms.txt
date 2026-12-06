@@ -1,0 +1,38 @@
+# Moaz Adam — Full-Stack Web Developer
+
+> Portfolio of Moaz Adam: building fast, secure, and production-ready web applications with Next.js, TypeScript, JavaScript, HTML5, CSS3, PostgreSQL, and Python.
+
+## Core Capabilities
+- **Enterprise & Management Systems:** End-to-end platforms (clients, contracts, HR, assets, compliance, tasks, invoicing) backed by PostgreSQL Row-Level Security (`FORCE RLS`), `pg-boss` background workers, and PDF/Excel reporting.
+- **E-Commerce & Booking Platforms:** Full-stack online storefronts and real-time appointment scheduling engines with transactional double-booking prevention, geofenced delivery validation, and 2FA-secured admin dashboards.
+- **Technical SEO & GEO:** Deterministic bilingual URL routing, `hreflang`/canonical tags, JSON-LD (`Schema.org`) structured data, dynamic `sitemap.xml`, `robots.txt`, `llms.txt`, and WebP media optimization.
+- **Bilingual (`AR / EN`) & `RTL / LTR` Experiences:** Multi-language interfaces using Next.js App Router, `next-intl`, React, Tailwind CSS v4, or pure logical CSS.
+- **Security, Auth & Quality Assurance:** Google OAuth 2.0, Better Auth, TOTP & Email OTP 2FA, field-level encryption, rate limiting, and automated testing with Vitest and Playwright.
+
+## Tech Stack
+- **Frontend & UI:** HTML5, CSS3, Tailwind CSS, JavaScript, TypeScript, React, Next.js
+- **Backend, Database & Storage:** Node.js, Python, REST APIs, PostgreSQL, Prisma, Cloudinary
+- **Testing, DevOps & Deployment:** Vitest, Playwright, Docker, GitHub Actions, Vercel, Git
+
+## Featured Projects
+- **Nezam — نظام**
+  - Live Demo: https://nezam-management.vercel.app
+  - GitHub: https://github.com/MoaazAdam/nezam
+  - Summary: Bilingual (`AR / EN`) enterprise Client, Contract, HR, Asset, Request, Task, Compliance & Invoice Management System built with Next.js 16, TypeScript, PostgreSQL 17 (`FORCE RLS`), Prisma 7, Better Auth (TOTP 2FA), `pg-boss`, Playwright PDF exports, and ExcelJS.
+- **Rawnaq — رَونق**
+  - Live Demo: https://rawnaq-store.vercel.app
+  - GitHub: https://github.com/MoaazAdam/rawnaq-store
+  - Summary: Bilingual (`AR / EN`) full-stack e-commerce platform built with Next.js 15, TypeScript, Tailwind CSS v4, Prisma, PostgreSQL, and Cloudinary with Google Auth (OAuth 2.0), geofenced checkout, 2FA Email OTP admin dashboard, and Technical SEO & GEO.
+- **Shifaa Medical Center — مركز شفاء الطبي**
+  - Live Demo: https://shifaa-clinic-demo.vercel.app
+  - GitHub: https://github.com/MoaazAdam/Shifaa-clinic
+  - Summary: Bilingual (`AR / EN`) medical clinic appointment booking and reception management system built with Next.js 15, TypeScript, Prisma, PostgreSQL, and Vitest featuring a real-time slot engine, database-level double-booking prevention, Google-authenticated patient portal, and 2FA admin dashboard.
+- **Adam Estates**
+  - Live Demo: https://adam-estates.vercel.app
+  - GitHub: https://github.com/MoaazAdam/adam-estates
+  - Summary: Zero-dependency luxury real estate landing page built with semantic HTML5, CSS3, and Vanilla ES6+ JavaScript featuring an interactive unit showcase, real-time installment calculator, single-page SEO & GEO (`JSON-LD @graph`, `sitemap.xml`, `robots.txt`, `llms.txt`), and WebP `<picture>` optimization.
+
+## Contact
+- WhatsApp: https://wa.me/201017503813
+- Email: moaasadam3@gmail.com
+- GitHub: https://github.com/MoaazAdam

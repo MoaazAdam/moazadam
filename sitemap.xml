@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://moazadam.vercel.app/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://moazadam.vercel.app/assets/images/nezam-dashboard.webp</image:loc>
+      <image:title>Nezam — Bilingual Enterprise Management System</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://moazadam.vercel.app/assets/images/rawnaq-storefront.webp</image:loc>
+      <image:title>Rawnaq — Bilingual E-Commerce Platform</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://moazadam.vercel.app/assets/images/shifaa-home.webp</image:loc>
+      <image:title>Shifaa Medical Center — Clinic Appointment Booking System</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://moazadam.vercel.app/assets/images/adam-hero.webp</image:loc>
+      <image:title>Adam Estates — Luxury Real Estate Landing Page</image:title>
+    </image:image>
+  </url>
+</urlset>

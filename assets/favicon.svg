@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Moaz Adam Monogram">
+  <rect width="64" height="64" rx="14" fill="#0F5E59"/>
+  <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="rgba(247,246,242,0.22)" stroke-width="1.5"/>
+  <path d="M18 45V19h5.4L32 34.2L40.6 19H46v26h-5.4V28.4L33.3 41.5h-2.6L23.4 28.4V45H18z" fill="#F7F6F2"/>
+</svg>
