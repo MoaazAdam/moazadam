@@ -2,6 +2,9 @@
 
 A fast, accessible, bilingual (`EN / AR`, `LTR / RTL`) static personal portfolio for **Moaz Adam**, built with pure semantic HTML5, CSS3, and Vanilla ES6+ JavaScript — zero frameworks, zero build tools, and zero npm dependencies.
 
+- **Repository:** https://github.com/MoaazAdam/moazadam
+- **Live Demo:** https://moazadam.vercel.app
+
 ## Screenshots
 
 ### Desktop
