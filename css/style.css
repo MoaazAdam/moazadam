@@ -640,7 +640,7 @@ html[dir='rtl'] .btn__icon--flip {
 
 .section {
   padding-block: var(--section-pad);
-  scroll-margin-top: calc(var(--header-h) - var(--section-pad) + 1.5rem);
+  scroll-margin-top: calc(var(--header-h) - var(--section-pad) + 2.5rem);
 }
 
 .section--tinted {
@@ -678,26 +678,36 @@ html[dir='rtl'] .btn__icon--flip {
 
 .about-grid {
   display: grid;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
-.about-bio {
+.about-profile-card {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  gap: 1.35rem;
+  padding: 1.5rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.about-profile-card__head {
+  display: flex;
+  align-items: center;
   gap: 1.15rem;
-  color: var(--ink-secondary);
-  font-size: var(--text-base);
 }
 
 .about-portrait {
   margin: 0;
-  width: min(210px, 100%);
+  width: 108px;
+  flex-shrink: 0;
   aspect-ratio: 4 / 5;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
-  box-shadow: var(--shadow-md);
+  background: var(--bg-canvas);
 }
 
 .about-portrait img {
@@ -707,12 +717,53 @@ html[dir='rtl'] .btn__icon--flip {
   object-position: center top;
 }
 
+.about-profile-card__identity {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.about-profile-card__name {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.2;
+}
+
+.about-profile-card__role {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.about-profile-card__stack {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  margin-block-start: 0.2rem;
+}
+
+.about-bio {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.65;
+}
+
 .about-pillars {
   display: grid;
   gap: 1rem;
+  grid-auto-rows: 1fr;
 }
 
 .pillar-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   padding: 1.25rem;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -1324,8 +1375,8 @@ html.js-ready .reveal.is-visible {
   }
 
   .about-grid {
-    grid-template-columns: 1fr 1.2fr;
-    align-items: start;
+    grid-template-columns: 1fr 1.15fr;
+    align-items: stretch;
   }
 
   .services-grid {
