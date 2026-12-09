@@ -178,9 +178,10 @@
   </div>
 
   <!-- Sticky Navbar -->
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a class="brand" href="#hero" aria-label="Moaz Adam — Home">
+  <header class="site-header" id="site-header">
+    <div class="container">
+    <div class="site-header__bar">
+      <a class="brand" href="#hero" aria-label="Moaz Adam — Home" data-i18n-aria-label="brandHomeLabel">
         <svg class="brand__mark" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
           <rect width="64" height="64" rx="14" fill="currentColor" class="brand__mark-bg"/>
           <path d="M18 45V19h5.4L32 34.2L40.6 19H46v26h-5.4V28.4L33.3 41.5h-2.6L23.4 28.4V45H18z" fill="var(--bg-canvas)"/>
@@ -199,11 +200,11 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="icon-btn lang-toggle" id="lang-toggle" aria-label="Switch language to Arabic" title="Switch language">
+        <button type="button" class="icon-btn lang-toggle" id="lang-toggle" aria-label="AR — تبديل اللغة إلى العربية" title="Switch language">
           <span class="lang-toggle__label" id="lang-toggle-label">AR</span>
         </button>
 
-        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle theme">
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" data-i18n-aria-label="themeToggleLabel" aria-pressed="false" title="Toggle theme">
           <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
@@ -213,12 +214,13 @@
           </svg>
         </button>
 
-        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open navigation menu" data-i18n-aria-label="menuOpenLabel" aria-expanded="false" aria-controls="mobile-drawer">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <path d="M4 7h16M4 12h16M4 17h16"/>
           </svg>
         </button>
       </div>
+    </div>
     </div>
   </header>
 
@@ -228,13 +230,13 @@
     <div class="mobile-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="mobile-drawer-title">
       <div class="mobile-drawer__head">
         <span class="brand__name" id="mobile-drawer-title" data-i18n="brandName">Moaz Adam</span>
-        <button type="button" class="icon-btn" id="menu-close" aria-label="Close navigation menu">
+        <button type="button" class="icon-btn" id="menu-close" aria-label="Close navigation menu" data-i18n-aria-label="menuCloseLabel">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12"/>
           </svg>
         </button>
       </div>
-      <nav class="mobile-drawer__nav" aria-label="Mobile navigation">
+      <nav class="mobile-drawer__nav" aria-label="Mobile navigation" data-i18n-aria-label="mobileNavLabel">
         <a class="mobile-drawer__link" href="#about" data-i18n="navAbout">About</a>
         <a class="mobile-drawer__link" href="#services" data-i18n="navServices">Services</a>
         <a class="mobile-drawer__link" href="#projects" data-i18n="navProjects">Projects</a>
@@ -250,6 +252,11 @@
   <main id="main-content">
     <!-- 1. HERO -->
     <section class="hero" id="hero">
+      <div class="ambient" aria-hidden="true">
+        <span class="ambient__blob ambient__blob--a"></span>
+        <span class="ambient__blob ambient__blob--b"></span>
+        <span class="ambient__blob ambient__blob--c"></span>
+      </div>
       <div class="hero__grid-bg" aria-hidden="true"></div>
       <div class="container hero__layout">
         <div class="hero__content">
@@ -259,12 +266,17 @@
           </div>
 
           <h1 class="hero__title">
-            <span data-i18n="heroName">Moaz Adam</span>
-            <span class="hero__subtitle-rotator" aria-live="polite">
-              <span class="hero__rotator-prefix" data-i18n="heroFocusPrefix">Focus:</span>
-              <span class="hero__rotator-text" id="hero-rotator-text">Enterprise Systems &amp; PostgreSQL RLS</span>
-            </span>
+            <span class="hero__title-name" data-i18n="heroName">Moaz Adam</span>
           </h1>
+
+          <div class="hero__rotator">
+            <span class="hero__rotator-prefix" data-i18n="heroFocusPrefix">Focus:</span>
+            <span class="hero__rotator-text" id="hero-rotator-text">Enterprise Systems &amp; PostgreSQL RLS</span>
+            <button type="button" class="rotator-toggle" id="rotator-toggle" aria-pressed="false" aria-label="Pause rotating focus text" data-i18n-aria-label="rotatorToggleLabel">
+              <svg class="icon-pause" viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <svg class="icon-play" viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>
+            </button>
+          </div>
 
           <p class="hero__lead" data-i18n="heroLead">
             I build fast, secure, and production-ready web applications with Next.js, TypeScript, JavaScript, HTML, CSS, PostgreSQL, and Python — from bilingual AR/EN storefronts and technical SEO/GEO to enterprise management platforms.
@@ -284,6 +296,12 @@
               <span data-i18n="heroCtaWhatsapp">WhatsApp Me</span>
             </a>
           </div>
+
+          <ul class="hero__facts">
+            <li data-i18n="heroFact1">4 featured projects</li>
+            <li data-i18n="heroFact2">AR / EN · RTL-ready</li>
+            <li data-i18n="heroFact3">PostgreSQL Row-Level Security</li>
+          </ul>
         </div>
 
         <!-- Architectural Engineering Blueprint Card -->
@@ -294,26 +312,27 @@
           </div>
           <div class="hero-blueprint__grid">
             <div class="blueprint-node">
-              <span class="blueprint-node__index">01</span>
-              <h2 class="blueprint-node__title" data-i18n="bpFrontendTitle">Bilingual UI</h2>
+              <div class="blueprint-node__top"><span class="blueprint-node__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></span><span class="blueprint-node__index" aria-hidden="true">01</span></div>
+              <p class="blueprint-node__title" data-i18n="bpFrontendTitle">Bilingual UI</p>
               <p class="blueprint-node__meta" data-i18n="bpFrontendDesc">Next.js · React · TypeScript · RTL/LTR</p>
             </div>
             <div class="blueprint-node">
-              <span class="blueprint-node__index">02</span>
-              <h2 class="blueprint-node__title" data-i18n="bpDataTitle">Data &amp; Security</h2>
+              <div class="blueprint-node__top"><span class="blueprint-node__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="blueprint-node__index" aria-hidden="true">02</span></div>
+              <p class="blueprint-node__title" data-i18n="bpDataTitle">Data &amp; Security</p>
               <p class="blueprint-node__meta" data-i18n="bpDataDesc">PostgreSQL FORCE RLS · Prisma · 2FA</p>
             </div>
             <div class="blueprint-node">
-              <span class="blueprint-node__index">03</span>
-              <h2 class="blueprint-node__title" data-i18n="bpSeoTitle">SEO &amp; GEO</h2>
+              <div class="blueprint-node__top"><span class="blueprint-node__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg></span><span class="blueprint-node__index" aria-hidden="true">03</span></div>
+              <p class="blueprint-node__title" data-i18n="bpSeoTitle">SEO &amp; GEO</p>
               <p class="blueprint-node__meta" data-i18n="bpSeoDesc">JSON-LD · hreflang · llms.txt · WebP</p>
             </div>
             <div class="blueprint-node">
-              <span class="blueprint-node__index">04</span>
-              <h2 class="blueprint-node__title" data-i18n="bpQaTitle">Workers &amp; QA</h2>
+              <div class="blueprint-node__top"><span class="blueprint-node__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg></span><span class="blueprint-node__index" aria-hidden="true">04</span></div>
+              <p class="blueprint-node__title" data-i18n="bpQaTitle">Workers &amp; QA</p>
               <p class="blueprint-node__meta" data-i18n="bpQaDesc">pg-boss · Vitest · Playwright · Docker</p>
             </div>
           </div>
+          <div class="hero-blueprint__trace" aria-hidden="true"></div>
         </aside>
       </div>
     </section>
@@ -328,6 +347,7 @@
 
         <div class="about-grid">
           <div class="about-profile-card reveal">
+            <span class="about-profile-card__glow" aria-hidden="true"></span>
             <div class="about-profile-card__head">
               <figure class="about-portrait">
                 <picture>
@@ -353,20 +373,24 @@
 
           <div class="about-pillars">
             <article class="pillar-card reveal">
-              <h3 class="pillar-card__title" data-i18n="pillar1Title">Bilingual RTL / LTR Craft</h3>
-              <p class="pillar-card__desc" data-i18n="pillar1Desc">Seamless Arabic and English experiences with logical CSS layouts, deterministic URLs, and paired typography.</p>
-            </article>
-            <article class="pillar-card reveal">
+              <div class="pillar-card__top"><span class="pillar-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="pillar-card__index" aria-hidden="true">01</span></div>
               <h3 class="pillar-card__title" data-i18n="pillar2Title">Database-Level Security</h3>
               <p class="pillar-card__desc" data-i18n="pillar2Desc">PostgreSQL FORCE RLS, TOTP &amp; Email OTP 2FA, Google OAuth 2.0, field-level encryption, and rate limiting.</p>
             </article>
             <article class="pillar-card reveal">
+              <div class="pillar-card__top"><span class="pillar-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg></span><span class="pillar-card__index" aria-hidden="true">02</span></div>
               <h3 class="pillar-card__title" data-i18n="pillar3Title">Technical SEO &amp; GEO</h3>
               <p class="pillar-card__desc" data-i18n="pillar3Desc">Schema.org JSON-LD graphs, canonical/hreflang routing, dynamic sitemaps, robots.txt, and llms.txt.</p>
             </article>
             <article class="pillar-card reveal">
+              <div class="pillar-card__top"><span class="pillar-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg></span><span class="pillar-card__index" aria-hidden="true">03</span></div>
               <h3 class="pillar-card__title" data-i18n="pillar4Title">Automated Testing &amp; Ops</h3>
               <p class="pillar-card__desc" data-i18n="pillar4Desc">Unit, integration, and E2E test suites with Vitest and Playwright alongside background workers and CI/CD.</p>
+            </article>
+            <article class="pillar-card reveal">
+              <div class="pillar-card__top"><span class="pillar-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></span><span class="pillar-card__index" aria-hidden="true">04</span></div>
+              <h3 class="pillar-card__title" data-i18n="pillar1Title">Bilingual RTL / LTR Craft</h3>
+              <p class="pillar-card__desc" data-i18n="pillar1Desc">Seamless Arabic and English experiences with logical CSS layouts, deterministic URLs, and paired typography.</p>
             </article>
           </div>
         </div>
@@ -382,45 +406,45 @@
         </div>
 
         <div class="services-grid">
-          <article class="service-card reveal">
-            <div class="service-card__icon" aria-hidden="true">
+          <article class="service-card service-card--lead reveal">
+            <div class="service-card__top"><div class="service-card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="3" width="7" height="7" rx="1"/>
                 <rect x="14" y="3" width="7" height="7" rx="1"/>
                 <rect x="14" y="14" width="7" height="7" rx="1"/>
                 <rect x="3" y="14" width="7" height="7" rx="1"/>
               </svg>
-            </div>
+            </div><span class="service-card__index" aria-hidden="true">01</span></div>
             <h3 class="service-card__title" data-i18n="srv1Title">Enterprise &amp; Management Systems</h3>
             <p class="service-card__desc" data-i18n="srv1Desc">End-to-end business platforms covering clients, contracts, HR, assets, compliance, tasks, and invoicing — backed by PostgreSQL Row-Level Security (FORCE RLS), pg-boss background workers, and PDF/Excel reporting.</p>
           </article>
 
           <article class="service-card reveal">
-            <div class="service-card__icon" aria-hidden="true">
+            <div class="service-card__top"><div class="service-card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
                 <path d="M3 6h18"/>
                 <path d="M16 10a4 4 0 0 1-8 0"/>
               </svg>
-            </div>
+            </div><span class="service-card__index" aria-hidden="true">02</span></div>
             <h3 class="service-card__title" data-i18n="srv2Title">E-Commerce &amp; Booking Platforms</h3>
             <p class="service-card__desc" data-i18n="srv2Desc">Full-stack online storefronts and real-time appointment scheduling engines featuring transactional double-booking prevention, geofenced delivery validation, and 2FA-secured admin dashboards.</p>
           </article>
 
           <article class="service-card reveal">
-            <div class="service-card__icon" aria-hidden="true">
+            <div class="service-card__top"><div class="service-card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="11" cy="11" r="8"/>
                 <path d="m21 21-4.3-4.3"/>
                 <path d="M11 8v6M8 11h6"/>
               </svg>
-            </div>
+            </div><span class="service-card__index" aria-hidden="true">03</span></div>
             <h3 class="service-card__title" data-i18n="srv3Title">Technical SEO &amp; GEO (AI-Search)</h3>
             <p class="service-card__desc" data-i18n="srv3Desc">Deterministic bilingual URL routing, hreflang and canonical tags, JSON-LD (Schema.org) structured data, dynamic sitemap.xml, robots.txt, llms.txt, and WebP media optimization.</p>
           </article>
 
           <article class="service-card reveal">
-            <div class="service-card__icon" aria-hidden="true">
+            <div class="service-card__top"><div class="service-card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="m5 8 6 6"/>
                 <path d="m4 14 6-6 2-3"/>
@@ -429,18 +453,18 @@
                 <path d="m22 22-5-10-5 10"/>
                 <path d="M14 18h6"/>
               </svg>
-            </div>
+            </div><span class="service-card__index" aria-hidden="true">04</span></div>
             <h3 class="service-card__title" data-i18n="srv4Title">Bilingual (AR / EN) &amp; RTL / LTR</h3>
             <p class="service-card__desc" data-i18n="srv4Desc">Seamless multi-language interfaces crafted with Next.js App Router, next-intl, React, and Tailwind CSS v4 — or pure logical CSS for zero-dependency static builds.</p>
           </article>
 
           <article class="service-card reveal">
-            <div class="service-card__icon" aria-hidden="true">
+            <div class="service-card__top"><div class="service-card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                 <path d="m9 12 2 2 4-4"/>
               </svg>
-            </div>
+            </div><span class="service-card__index" aria-hidden="true">05</span></div>
             <h3 class="service-card__title" data-i18n="srv5Title">Security, Auth &amp; Quality Assurance</h3>
             <p class="service-card__desc" data-i18n="srv5Desc">Google OAuth, Better Auth, TOTP &amp; Email OTP 2FA, field-level encryption, rate limiting, and automated unit, integration, and E2E testing with Vitest and Playwright.</p>
           </article>
@@ -458,10 +482,10 @@
           </div>
 
           <div class="filter-bar" role="group" aria-label="Filter projects by category" data-i18n-aria-label="filterAriaLabel">
-            <button type="button" class="filter-btn is-active" data-filter="all" data-i18n="filterAll">All (4)</button>
-            <button type="button" class="filter-btn" data-filter="enterprise" data-i18n="filterEnterprise">Enterprise</button>
-            <button type="button" class="filter-btn" data-filter="commerce" data-i18n="filterCommerce">E-Commerce &amp; Booking</button>
-            <button type="button" class="filter-btn" data-filter="landing" data-i18n="filterLanding">Landing &amp; SEO</button>
+            <button type="button" class="filter-btn is-active" aria-pressed="true" data-filter="all" data-i18n="filterAll">All (4)</button>
+            <button type="button" class="filter-btn" aria-pressed="false" data-filter="enterprise" data-i18n="filterEnterprise">Enterprise</button>
+            <button type="button" class="filter-btn" aria-pressed="false" data-filter="commerce" data-i18n="filterCommerce">E-Commerce &amp; Booking</button>
+            <button type="button" class="filter-btn" aria-pressed="false" data-filter="landing" data-i18n="filterLanding">Landing &amp; SEO</button>
           </div>
         </div>
 
@@ -470,14 +494,6 @@
           <article class="project-card reveal" data-category="enterprise">
             <div class="project-card__media">
               <div class="browser-frame">
-                <div class="browser-frame__bar">
-                  <div class="browser-frame__dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <span class="browser-frame__url">nezam-management.vercel.app</span>
-                  <div class="view-switcher" role="group" aria-label="Switch Nezam preview">
-                    <button type="button" class="view-btn is-active" data-project="nezam" data-view="primary" data-i18n="viewDashboard">Dashboard</button>
-                    <button type="button" class="view-btn" data-project="nezam" data-view="secondary" data-i18n="viewInvoices">Invoices</button>
-                  </div>
-                </div>
                 <div class="browser-frame__viewport">
                   <picture class="project-preview is-active" data-preview="nezam-primary">
                     <source srcset="./assets/images/nezam-dashboard.webp" type="image/webp">
@@ -488,11 +504,19 @@
                     <img src="./assets/images/nezam-invoices.png" alt="Nezam invoices and payments management screen" width="1200" height="675" loading="lazy" decoding="async">
                   </picture>
                 </div>
+                <div class="browser-frame__bar">
+                  <span class="browser-frame__url">nezam-management.vercel.app</span>
+                  <div class="view-switcher" role="group" aria-label="Switch Nezam preview">
+                    <button type="button" class="view-btn is-active" aria-pressed="true" data-project="nezam" data-view="primary" data-i18n="viewDashboard">Dashboard</button>
+                    <button type="button" class="view-btn" aria-pressed="false" data-project="nezam" data-view="secondary" data-i18n="viewInvoices">Invoices</button>
+                  </div>
+                </div>
               </div>
             </div>
 
             <div class="project-card__body">
               <div class="project-card__meta">
+                <span class="project-card__index" aria-hidden="true">01 / 04</span>
                 <span class="category-tag" data-i18n="p1Category">Enterprise Management · AR / EN</span>
               </div>
               <h3 class="project-card__title" data-i18n="p1Title">Nezam — نظام</h3>
@@ -518,7 +542,7 @@
               <div class="project-card__actions">
                 <a class="btn btn--primary btn--sm" href="https://nezam-management.vercel.app" target="_blank" rel="noopener noreferrer">
                   <span data-i18n="liveDemo">Live Demo</span>
-                  <svg class="btn__icon btn__icon--flip" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                  <svg class="btn__icon btn__icon--flip btn__icon--ext" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
                 </a>
                 <a class="btn btn--outline btn--sm" href="https://github.com/MoaazAdam/nezam" target="_blank" rel="noopener noreferrer">
                   <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-2.16c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15v3.19c0 .3.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
@@ -532,14 +556,6 @@
           <article class="project-card reveal" data-category="commerce">
             <div class="project-card__media">
               <div class="browser-frame">
-                <div class="browser-frame__bar">
-                  <div class="browser-frame__dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <span class="browser-frame__url">rawnaq-store.vercel.app</span>
-                  <div class="view-switcher" role="group" aria-label="Switch Rawnaq preview">
-                    <button type="button" class="view-btn is-active" data-project="rawnaq" data-view="primary" data-i18n="viewStorefront">Storefront</button>
-                    <button type="button" class="view-btn" data-project="rawnaq" data-view="secondary" data-i18n="viewAdmin">Admin</button>
-                  </div>
-                </div>
                 <div class="browser-frame__viewport">
                   <picture class="project-preview is-active" data-preview="rawnaq-primary">
                     <source srcset="./assets/images/rawnaq-storefront.webp" type="image/webp">
@@ -550,11 +566,19 @@
                     <img src="./assets/images/rawnaq-admin.png" alt="Rawnaq admin dashboard with order and product management" width="1200" height="800" loading="lazy" decoding="async">
                   </picture>
                 </div>
+                <div class="browser-frame__bar">
+                  <span class="browser-frame__url">rawnaq-store.vercel.app</span>
+                  <div class="view-switcher" role="group" aria-label="Switch Rawnaq preview">
+                    <button type="button" class="view-btn is-active" aria-pressed="true" data-project="rawnaq" data-view="primary" data-i18n="viewStorefront">Storefront</button>
+                    <button type="button" class="view-btn" aria-pressed="false" data-project="rawnaq" data-view="secondary" data-i18n="viewAdmin">Admin</button>
+                  </div>
+                </div>
               </div>
             </div>
 
             <div class="project-card__body">
               <div class="project-card__meta">
+                <span class="project-card__index" aria-hidden="true">02 / 04</span>
                 <span class="category-tag" data-i18n="p2Category">E-Commerce &amp; SEO/GEO · AR / EN</span>
               </div>
               <h3 class="project-card__title" data-i18n="p2Title">Rawnaq — رَونق</h3>
@@ -580,7 +604,7 @@
               <div class="project-card__actions">
                 <a class="btn btn--primary btn--sm" href="https://rawnaq-store.vercel.app" target="_blank" rel="noopener noreferrer">
                   <span data-i18n="liveDemo">Live Demo</span>
-                  <svg class="btn__icon btn__icon--flip" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                  <svg class="btn__icon btn__icon--flip btn__icon--ext" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
                 </a>
                 <a class="btn btn--outline btn--sm" href="https://github.com/MoaazAdam/rawnaq-store" target="_blank" rel="noopener noreferrer">
                   <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-2.16c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15v3.19c0 .3.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
@@ -594,14 +618,6 @@
           <article class="project-card reveal" data-category="commerce">
             <div class="project-card__media">
               <div class="browser-frame">
-                <div class="browser-frame__bar">
-                  <div class="browser-frame__dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <span class="browser-frame__url">shifaa-clinic-demo.vercel.app</span>
-                  <div class="view-switcher" role="group" aria-label="Switch Shifaa preview">
-                    <button type="button" class="view-btn is-active" data-project="shifaa" data-view="primary" data-i18n="viewPortal">Patient Portal</button>
-                    <button type="button" class="view-btn" data-project="shifaa" data-view="secondary" data-i18n="viewBooking">Slot Booking</button>
-                  </div>
-                </div>
                 <div class="browser-frame__viewport">
                   <picture class="project-preview is-active" data-preview="shifaa-primary">
                     <source srcset="./assets/images/shifaa-home.webp" type="image/webp">
@@ -612,11 +628,19 @@
                     <img src="./assets/images/shifaa-booking.png" alt="Shifaa Medical Center doctor profile and real-time slot booking interface" width="1200" height="800" loading="lazy" decoding="async">
                   </picture>
                 </div>
+                <div class="browser-frame__bar">
+                  <span class="browser-frame__url">shifaa-clinic-demo.vercel.app</span>
+                  <div class="view-switcher" role="group" aria-label="Switch Shifaa preview">
+                    <button type="button" class="view-btn is-active" aria-pressed="true" data-project="shifaa" data-view="primary" data-i18n="viewPortal">Patient Portal</button>
+                    <button type="button" class="view-btn" aria-pressed="false" data-project="shifaa" data-view="secondary" data-i18n="viewBooking">Slot Booking</button>
+                  </div>
+                </div>
               </div>
             </div>
 
             <div class="project-card__body">
               <div class="project-card__meta">
+                <span class="project-card__index" aria-hidden="true">03 / 04</span>
                 <span class="category-tag" data-i18n="p3Category">Healthcare Booking · AR / EN</span>
               </div>
               <h3 class="project-card__title" data-i18n="p3Title">Shifaa Medical Center — مركز شفاء الطبي</h3>
@@ -642,7 +666,7 @@
               <div class="project-card__actions">
                 <a class="btn btn--primary btn--sm" href="https://shifaa-clinic-demo.vercel.app" target="_blank" rel="noopener noreferrer">
                   <span data-i18n="liveDemo">Live Demo</span>
-                  <svg class="btn__icon btn__icon--flip" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                  <svg class="btn__icon btn__icon--flip btn__icon--ext" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
                 </a>
                 <a class="btn btn--outline btn--sm" href="https://github.com/MoaazAdam/Shifaa-clinic" target="_blank" rel="noopener noreferrer">
                   <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-2.16c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15v3.19c0 .3.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
@@ -656,14 +680,6 @@
           <article class="project-card reveal" data-category="landing">
             <div class="project-card__media">
               <div class="browser-frame">
-                <div class="browser-frame__bar">
-                  <div class="browser-frame__dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <span class="browser-frame__url">adam-estates.vercel.app</span>
-                  <div class="view-switcher" role="group" aria-label="Switch Adam Estates preview">
-                    <button type="button" class="view-btn is-active" data-project="adam" data-view="primary" data-i18n="viewHero">Hero &amp; KPIs</button>
-                    <button type="button" class="view-btn" data-project="adam" data-view="secondary" data-i18n="viewUnits">Units Showcase</button>
-                  </div>
-                </div>
                 <div class="browser-frame__viewport">
                   <picture class="project-preview is-active" data-preview="adam-primary">
                     <source srcset="./assets/images/adam-hero.webp" type="image/webp">
@@ -674,11 +690,19 @@
                     <img src="./assets/images/adam-units.png" alt="Adam Estates interactive residential units showcase with category filters" width="1200" height="800" loading="lazy" decoding="async">
                   </picture>
                 </div>
+                <div class="browser-frame__bar">
+                  <span class="browser-frame__url">adam-estates.vercel.app</span>
+                  <div class="view-switcher" role="group" aria-label="Switch Adam Estates preview">
+                    <button type="button" class="view-btn is-active" aria-pressed="true" data-project="adam" data-view="primary" data-i18n="viewHero">Hero &amp; KPIs</button>
+                    <button type="button" class="view-btn" aria-pressed="false" data-project="adam" data-view="secondary" data-i18n="viewUnits">Units Showcase</button>
+                  </div>
+                </div>
               </div>
             </div>
 
             <div class="project-card__body">
               <div class="project-card__meta">
+                <span class="project-card__index" aria-hidden="true">04 / 04</span>
                 <span class="category-tag" data-i18n="p4Category">Static Web &amp; SEO/GEO · Zero-Dependency</span>
               </div>
               <h3 class="project-card__title" data-i18n="p4Title">Adam Estates</h3>
@@ -702,7 +726,7 @@
               <div class="project-card__actions">
                 <a class="btn btn--primary btn--sm" href="https://adam-estates.vercel.app" target="_blank" rel="noopener noreferrer">
                   <span data-i18n="liveDemo">Live Demo</span>
-                  <svg class="btn__icon btn__icon--flip" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                  <svg class="btn__icon btn__icon--flip btn__icon--ext" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
                 </a>
                 <a class="btn btn--outline btn--sm" href="https://github.com/MoaazAdam/adam-estates" target="_blank" rel="noopener noreferrer">
                   <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-2.16c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15v3.19c0 .3.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
@@ -828,6 +852,10 @@
     <section class="section" id="contact">
       <div class="container">
         <div class="contact-card reveal">
+          <div class="ambient" aria-hidden="true">
+            <span class="ambient__blob ambient__blob--a"></span>
+            <span class="ambient__blob ambient__blob--b"></span>
+          </div>
           <div class="contact-card__content">
             <span class="section-eyebrow" data-i18n="contactEyebrow">Get in Touch</span>
             <h2 class="contact-card__title" data-i18n="contactTitle">Looking to collaborate on a project or build a custom web application?</h2>
@@ -845,7 +873,7 @@
                 <span class="contact-link__label" data-i18n="contactWhatsappLabel">WhatsApp</span>
                 <span class="contact-link__value" dir="ltr">+20 101 750 3813</span>
               </div>
-              <svg class="contact-link__arrow btn__icon--flip" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              <svg class="contact-link__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
             </a>
 
             <div class="contact-link-group">
@@ -872,7 +900,7 @@
                 <span class="contact-link__label" data-i18n="contactGithubLabel">GitHub</span>
                 <span class="contact-link__value" dir="ltr">github.com/MoaazAdam</span>
               </div>
-              <svg class="contact-link__arrow btn__icon--flip" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              <svg class="contact-link__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
             </a>
           </div>
         </div>
@@ -890,10 +918,14 @@
     </div>
   </footer>
 
-  <!-- Toast notification -->
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-    <span id="toast-message">Email copied to clipboard</span>
+  <!-- Toast notification (live region stays mounted; the toast inside toggles) -->
+  <div class="toast-region" role="status" aria-live="polite" aria-atomic="true">
+    <div class="toast" id="toast" hidden>
+      <span class="toast__check" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </span>
+      <span id="toast-message">Email copied to clipboard</span>
+    </div>
   </div>
 
   <script src="./js/main.js" defer></script>

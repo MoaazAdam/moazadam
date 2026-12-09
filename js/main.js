@@ -150,7 +150,17 @@
       toastCopied: 'Email copied to clipboard',
       toastCopyError: 'Could not copy email automatically',
       footerCopy: '© 2026 Moaz Adam. All rights reserved.',
-      backToTop: 'Back to top'
+      backToTop: 'Back to top',
+
+      heroFact1: '4 featured projects',
+      heroFact2: 'AR / EN · RTL-ready',
+      heroFact3: 'PostgreSQL Row-Level Security',
+      rotatorToggleLabel: 'Pause rotating focus text',
+      themeToggleLabel: 'Toggle dark mode',
+      menuOpenLabel: 'Open navigation menu',
+      menuCloseLabel: 'Close navigation menu',
+      mobileNavLabel: 'Mobile navigation',
+      brandHomeLabel: 'Moaz Adam — Home'
     },
     ar: {
       pageTitle: 'معاذ آدم — مطور ويب متكامل | Next.js, TypeScript, PostgreSQL & Python',
@@ -288,7 +298,17 @@
       toastCopied: 'تم نسخ البريد الإلكتروني',
       toastCopyError: 'تعذر النسخ التلقائي للبريد',
       footerCopy: '© 2026 معاذ آدم. جميع الحقوق محفوظة.',
-      backToTop: 'العودة للأعلى'
+      backToTop: 'العودة للأعلى',
+
+      heroFact1: '4 مشاريع مميزة',
+      heroFact2: 'عربي / إنجليزي · جاهز لـ RTL',
+      heroFact3: 'أمان على مستوى الصفوف في PostgreSQL',
+      rotatorToggleLabel: 'إيقاف تبديل نص التخصص مؤقتًا',
+      themeToggleLabel: 'تبديل الوضع الداكن',
+      menuOpenLabel: 'فتح قائمة التنقل',
+      menuCloseLabel: 'إغلاق قائمة التنقل',
+      mobileNavLabel: 'التنقل في الجوال',
+      brandHomeLabel: 'معاذ آدم — الرئيسية'
     }
   };
 
@@ -319,6 +339,15 @@
   /* ------------------------------------------------------------------------
      Theme Management
   ------------------------------------------------------------------------ */
+  /* Crossfade whole-page state changes via the View Transitions API when available */
+  function withTransition(update) {
+    if (typeof document.startViewTransition === 'function' && !prefersReducedMotion) {
+      document.startViewTransition(update);
+    } else {
+      update();
+    }
+  }
+
   function syncThemeUI(theme) {
     document.documentElement.setAttribute('data-theme', theme);
     if (themeToggle) {
@@ -331,7 +360,7 @@
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      syncThemeUI(next);
+      withTransition(() => syncThemeUI(next));
       try {
         localStorage.setItem(STORAGE_THEME, next);
       } catch (e) {}
@@ -355,7 +384,7 @@
     if (langToggle) {
       langToggle.setAttribute(
         'aria-label',
-        currentLang === 'ar' ? 'Switch language to English' : 'تبديل اللغة إلى العربية'
+        currentLang === 'ar' ? 'EN — Switch language to English' : 'AR — تبديل اللغة إلى العربية'
       );
     }
 
@@ -376,6 +405,9 @@
     if (rotatorText && Array.isArray(dict.heroRotatorPhrases)) {
       rotatorText.textContent = dict.heroRotatorPhrases[rotatorIndex % dict.heroRotatorPhrases.length];
     }
+
+    // Button label widths change with language → re-measure sliding thumbs
+    if (typeof layoutSwitchers === 'function') layoutSwitchers();
   }
 
   applyLanguage(currentLang);
@@ -383,7 +415,7 @@
   if (langToggle) {
     langToggle.addEventListener('click', () => {
       const nextLang = currentLang === 'en' ? 'ar' : 'en';
-      applyLanguage(nextLang);
+      withTransition(() => applyLanguage(nextLang));
       try {
         localStorage.setItem(STORAGE_LANG, nextLang);
       } catch (e) {}
@@ -393,10 +425,27 @@
   /* ------------------------------------------------------------------------
      Hero Capability Rotator
   ------------------------------------------------------------------------ */
+  // WCAG 2.2.2: auto-updating text must be pausable. The toggle sits beside the text,
+  // and the rotation never starts at all when the user prefers reduced motion.
+  let rotatorPaused = false;
+  const rotatorToggle = document.getElementById('rotator-toggle');
+
+  if (rotatorToggle) {
+    if (prefersReducedMotion) {
+      rotatorToggle.hidden = true;
+    } else {
+      rotatorToggle.addEventListener('click', () => {
+        rotatorPaused = !rotatorPaused;
+        rotatorToggle.setAttribute('aria-pressed', String(rotatorPaused));
+      });
+    }
+  }
+
   function startRotator() {
     if (!rotatorText || prefersReducedMotion) return;
     if (rotatorTimer) clearInterval(rotatorTimer);
     rotatorTimer = setInterval(() => {
+      if (rotatorPaused || document.hidden) return;
       const phrases = TRANSLATIONS[currentLang].heroRotatorPhrases;
       rotatorText.classList.add('is-fading');
       setTimeout(() => {
@@ -413,11 +462,15 @@
      Scroll Progress Bar (GPU-friendly scaleX)
   ------------------------------------------------------------------------ */
   let scrollTicking = false;
+  const siteHeader = document.getElementById('site-header');
   function updateScrollProgress() {
-    if (!progressBar) return;
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-    progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    if (progressBar) {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }
+    // Header glass firms up once content scrolls beneath it
+    if (siteHeader) siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
     scrollTicking = false;
   }
 
@@ -437,6 +490,16 @@
      Scroll Reveal & Active Navigation Highlighting
   ------------------------------------------------------------------------ */
   const revealItems = document.querySelectorAll('.reveal');
+
+  // Stagger siblings that share a parent (cards in a grid) so groups cascade in
+  const staggerCount = new Map();
+  revealItems.forEach((item) => {
+    const parent = item.parentElement;
+    const i = staggerCount.get(parent) || 0;
+    staggerCount.set(parent, i + 1);
+    item.style.setProperty('--d', `${Math.min(i, 5) * 80}ms`);
+  });
+
   if ('IntersectionObserver' in window && !prefersReducedMotion) {
     const revealObserver = new IntersectionObserver(
       (entries, observer) => {
@@ -506,8 +569,27 @@
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && mobileDrawer && !mobileDrawer.hidden) {
+    if (!mobileDrawer || mobileDrawer.hidden) return;
+
+    if (e.key === 'Escape') {
       closeDrawer();
+      return;
+    }
+
+    // Keep Tab focus inside the modal drawer
+    if (e.key === 'Tab') {
+      const focusable = mobileDrawer.querySelectorAll('a[href], button:not([disabled])');
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey && (active === first || !mobileDrawer.contains(active))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || !mobileDrawer.contains(active))) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
 
@@ -517,14 +599,36 @@
   const filterButtons = document.querySelectorAll('.filter-btn');
   const projectCards = document.querySelectorAll('.project-card');
 
+  function setPressed(buttons, active) {
+    buttons.forEach((b) => {
+      const on = b === active;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+  }
+
   filterButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const filter = btn.getAttribute('data-filter');
-      filterButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
+      setPressed(filterButtons, btn);
+      let shown = 0;
       projectCards.forEach((card) => {
         const category = card.getAttribute('data-category');
         const show = filter === 'all' || category === filter;
         card.classList.toggle('is-hidden', !show);
+        if (show) {
+          card.classList.add('is-visible'); // already on-screen: never leave a card un-revealed
+          if (!prefersReducedMotion && card.animate) {
+            card.animate(
+              [
+                { opacity: 0, transform: 'translateY(18px) scale(0.985)' },
+                { opacity: 1, transform: 'none' }
+              ],
+              { duration: 560, delay: shown * 90, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }
+            );
+          }
+          shown += 1;
+        }
       });
     });
   });
@@ -535,16 +639,92 @@
       const view = btn.getAttribute('data-view');
       if (!project || !view) return;
 
-      document.querySelectorAll(`.view-btn[data-project="${project}"]`).forEach((b) => {
-        b.classList.toggle('is-active', b === btn);
-      });
+      setPressed(document.querySelectorAll(`.view-btn[data-project="${project}"]`), btn);
 
       const primary = document.querySelector(`[data-preview="${project}-primary"]`);
       const secondary = document.querySelector(`[data-preview="${project}-secondary"]`);
       if (primary) primary.classList.toggle('is-active', view === 'primary');
       if (secondary) secondary.classList.toggle('is-active', view === 'secondary');
+
+      layoutSwitchers();
     });
   });
+
+  /* ------------------------------------------------------------------------
+     Segmented switcher — sliding thumb follows the active button
+     (physical left offset, so it is correct in both LTR and RTL)
+  ------------------------------------------------------------------------ */
+  function layoutSwitchers() {
+    document.querySelectorAll('.view-switcher').forEach((sw) => {
+      const active = sw.querySelector('.view-btn.is-active');
+      if (!active || !active.offsetWidth) return;
+      sw.style.setProperty('--thumb-x', `${active.offsetLeft}px`);
+      sw.style.setProperty('--thumb-w', `${active.offsetWidth}px`);
+      sw.classList.add('has-thumb');
+    });
+  }
+
+  layoutSwitchers();
+  window.addEventListener('resize', layoutSwitchers, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutSwitchers);
+  if ('ResizeObserver' in window) {
+    const switcherObserver = new ResizeObserver(layoutSwitchers);
+    document.querySelectorAll('.view-switcher').forEach((sw) => switcherObserver.observe(sw));
+  }
+
+  /* ------------------------------------------------------------------------
+     Pointer-reactive surfaces (fine pointers only, never under reduced motion)
+     • spotlight: radial light follows the cursor on cards
+     • tilt: hero card + project frames lean subtly toward the cursor
+  ------------------------------------------------------------------------ */
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (finePointer && !prefersReducedMotion) {
+    const SPOT_SELECTOR =
+      '.hero-blueprint, .about-profile-card, .pillar-card, .service-card, .project-card, .stack-group, .blueprint-node';
+
+    document.addEventListener(
+      'pointermove',
+      (e) => {
+        const target = e.target instanceof Element ? e.target : null;
+        if (!target) return;
+        // Update the card and any nested spotlight surface (e.g. node inside the hero card)
+        let el = target.closest(SPOT_SELECTOR);
+        while (el) {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          el.style.setProperty('--my', `${e.clientY - r.top}px`);
+          el = el.parentElement ? el.parentElement.closest(SPOT_SELECTOR) : null;
+        }
+      },
+      { passive: true }
+    );
+
+    function bindTilt(el, maxX, maxY) {
+      let frame = 0;
+      el.addEventListener('pointermove', (e) => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          const r = el.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - 0.5;
+          const py = (e.clientY - r.top) / r.height - 0.5;
+          el.classList.add('is-tilting');
+          el.style.setProperty('--ry', `${(px * maxY).toFixed(2)}deg`);
+          el.style.setProperty('--rx', `${(-py * maxX).toFixed(2)}deg`);
+        });
+      });
+      el.addEventListener('pointerleave', () => {
+        cancelAnimationFrame(frame);
+        el.classList.remove('is-tilting');
+        el.style.setProperty('--rx', '0deg');
+        el.style.setProperty('--ry', '0deg');
+      });
+    }
+
+    const blueprint = document.querySelector('.hero-blueprint');
+    if (blueprint) bindTilt(blueprint, 5, 7);
+    document.querySelectorAll('.browser-frame').forEach((frame) => bindTilt(frame, 2.5, 3.5));
+  }
 
   /* ------------------------------------------------------------------------
      Back to Top
