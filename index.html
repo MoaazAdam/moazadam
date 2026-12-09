@@ -494,7 +494,7 @@
           <article class="project-card reveal" data-category="enterprise">
             <div class="project-card__media">
               <div class="browser-frame">
-                <div class="browser-frame__viewport">
+                <div class="browser-frame__viewport" role="button" tabindex="0" aria-label="Enlarge project screenshot" data-i18n-aria-label="lightboxOpen">
                   <picture class="project-preview is-active" data-preview="nezam-primary">
                     <source srcset="./assets/images/nezam-dashboard.webp" type="image/webp">
                     <img src="./assets/images/nezam-dashboard.png" alt="Nezam bilingual enterprise dashboard showing financial KPIs, contract fill rates, and invoice aging" width="1200" height="960" loading="lazy" decoding="async">
@@ -556,7 +556,7 @@
           <article class="project-card reveal" data-category="commerce">
             <div class="project-card__media">
               <div class="browser-frame">
-                <div class="browser-frame__viewport">
+                <div class="browser-frame__viewport" role="button" tabindex="0" aria-label="Enlarge project screenshot" data-i18n-aria-label="lightboxOpen">
                   <picture class="project-preview is-active" data-preview="rawnaq-primary">
                     <source srcset="./assets/images/rawnaq-storefront.webp" type="image/webp">
                     <img src="./assets/images/rawnaq-storefront.png" alt="Rawnaq bilingual e-commerce storefront with department filters, swatches, and product cards" width="1200" height="800" loading="lazy" decoding="async">
@@ -618,7 +618,7 @@
           <article class="project-card reveal" data-category="commerce">
             <div class="project-card__media">
               <div class="browser-frame">
-                <div class="browser-frame__viewport">
+                <div class="browser-frame__viewport" role="button" tabindex="0" aria-label="Enlarge project screenshot" data-i18n-aria-label="lightboxOpen">
                   <picture class="project-preview is-active" data-preview="shifaa-primary">
                     <source srcset="./assets/images/shifaa-home.webp" type="image/webp">
                     <img src="./assets/images/shifaa-home.png" alt="Shifaa Medical Center patient landing page with specialties and instant booking steps" width="1200" height="800" loading="lazy" decoding="async">
@@ -680,7 +680,7 @@
           <article class="project-card reveal" data-category="landing">
             <div class="project-card__media">
               <div class="browser-frame">
-                <div class="browser-frame__viewport">
+                <div class="browser-frame__viewport" role="button" tabindex="0" aria-label="Enlarge project screenshot" data-i18n-aria-label="lightboxOpen">
                   <picture class="project-preview is-active" data-preview="adam-primary">
                     <source srcset="./assets/images/adam-hero.webp" type="image/webp">
                     <img src="./assets/images/adam-hero.png" alt="Adam Estates luxury real estate landing page hero and KPI strip" width="1200" height="800" loading="lazy" decoding="async">
@@ -917,6 +917,20 @@
       </a>
     </div>
   </footer>
+
+  <!-- Project Image Lightbox -->
+  <div class="lightbox" id="project-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="lightbox__backdrop" data-lightbox-close></div>
+    <div class="lightbox__dialog">
+      <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Close image preview" data-i18n-aria-label="lightboxClose">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <figure class="lightbox__figure">
+        <img class="lightbox__img" id="lightbox-img" src="" alt="">
+        <figcaption class="lightbox__caption" id="lightbox-caption"></figcaption>
+      </figure>
+    </div>
+  </div>
 
   <!-- Toast notification (live region stays mounted; the toast inside toggles) -->
   <div class="toast-region" role="status" aria-live="polite" aria-atomic="true">

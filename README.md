@@ -8,9 +8,9 @@ A fast, accessible, bilingual (`EN / AR`, `LTR / RTL`) static personal portfolio
 ## Screenshots
 
 ### Desktop
-| Hero & Architecture | Services | Featured Projects |
+| Hero & Architecture | About & Pillars | Featured Projects |
 | :---: | :---: | :---: |
-| ![Hero Desktop](docs/screenshots/hero-desktop.png) | ![Services Desktop](docs/screenshots/services-desktop.png) | ![Projects Desktop](docs/screenshots/projects-desktop.png) |
+| ![Hero Desktop](docs/screenshots/hero-desktop.png) | ![About Desktop](docs/screenshots/services-desktop.png) | ![Projects Desktop](docs/screenshots/projects-desktop.png) |
 
 ### Mobile
 | Hero (Mobile) | Project Card (Mobile) | Tech Stack (Mobile) |
@@ -21,7 +21,8 @@ A fast, accessible, bilingual (`EN / AR`, `LTR / RTL`) static personal portfolio
 - **Pure Static Architecture:** Instant load, no backend or database required.
 - **Light & Dark Themes:** Light mode by default, persisted in `localStorage` with `prefers-color-scheme` support.
 - **Bilingual `EN / AR` Toggle:** Instant language and `LTR / RTL` layout switching powered by CSS logical properties and a centralized translation dictionary in `js/main.js`.
-- **Optimized Project Previews:** Real desktop screenshots converted to WebP (+ PNG fallbacks) with explicit dimensions to prevent layout shift.
+- **Optimized Project Previews & Lightbox:** Real desktop screenshots converted to WebP (+ PNG fallbacks) with explicit dimensions, category filters, live view switchers, and a click-to-enlarge image lightbox.
+- **Refined Motion & Accessibility:** Scroll-progress bar, reveal animations, pointer-reactive spotlight and subtle 3D tilt, View Transitions on theme/language toggles, accessible mobile drawer, and full `prefers-reduced-motion` / `forced-colors` support.
 - **SEO & GEO Ready:** Open Graph, Twitter Card, JSON-LD `@graph` (`Person`, `WebSite`, `ItemList`), `robots.txt`, `sitemap.xml`, and `llms.txt`.
 
 ## Project Structure
@@ -31,7 +32,7 @@ Moaz Adam Portfolio/
 ├── css/
 │   └── style.css       # Design tokens, logical CSS, responsive layout & themes
 ├── js/
-│   └── main.js         # Theme, EN/AR i18n, filters, preview switcher & clipboard toast
+│   └── main.js         # Theme, EN/AR i18n, filters, preview switcher, lightbox & toast
 ├── assets/
 │   ├── favicon.svg     # Geometric "MA" monogram
 │   ├── og-image.png    # Open Graph preview image (1200x630)

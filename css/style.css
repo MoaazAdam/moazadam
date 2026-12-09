@@ -1599,8 +1599,14 @@ html[dir='rtl'] .section-eyebrow::before {
   order: 1;
   aspect-ratio: 3 / 2;
   overflow: hidden;
+  cursor: zoom-in;
   /* Matches the paper tone + baked shadow of the mockup PNG/WebP files */
   background: linear-gradient(180deg, #faf8f4 0%, #f1efeb 60%, #e6e4e0 100%);
+}
+
+.browser-frame__viewport:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
 
 .browser-frame__viewport::after {
@@ -2493,6 +2499,117 @@ html[lang='ar'] .hero__facts {
 
   body::after {
     display: none;
+  }
+}
+
+/* ==========================================================================
+   Project Image Lightbox
+   ========================================================================== */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox__backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 14, 15, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: lightbox-fade 220ms var(--ease-out);
+}
+
+.lightbox__dialog {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: min(94vw, 1280px);
+  max-height: 92vh;
+  animation: lightbox-zoom 240ms var(--ease-out);
+}
+
+.lightbox__close {
+  position: fixed;
+  inset-block-start: clamp(0.85rem, 2.5vw, 1.5rem);
+  inset-inline-end: clamp(0.85rem, 2.5vw, 1.5rem);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(16, 20, 21, 0.78);
+  color: #ffffff;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+
+.lightbox__close:hover {
+  background: rgba(16, 20, 21, 0.96);
+  border-color: rgba(255, 255, 255, 0.45);
+  transform: scale(1.06);
+}
+
+.lightbox__close:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.lightbox__figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lightbox__img {
+  display: block;
+  max-width: min(94vw, 1240px);
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--r-lg);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+  background: #f6f4ef;
+}
+
+.lightbox__caption {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+  text-align: center;
+  max-width: 60ch;
+}
+
+@keyframes lightbox-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes lightbox-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 

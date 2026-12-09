@@ -149,6 +149,8 @@
       copyEmail: 'Copy',
       toastCopied: 'Email copied to clipboard',
       toastCopyError: 'Could not copy email automatically',
+      lightboxOpen: 'Enlarge project screenshot',
+      lightboxClose: 'Close image preview',
       footerCopy: '© 2026 Moaz Adam. All rights reserved.',
       backToTop: 'Back to top',
 
@@ -297,6 +299,8 @@
       copyEmail: 'نسخ',
       toastCopied: 'تم نسخ البريد الإلكتروني',
       toastCopyError: 'تعذر النسخ التلقائي للبريد',
+      lightboxOpen: 'تكبير لقطة شاشة المشروع',
+      lightboxClose: 'إغلاق معاينة الصورة',
       footerCopy: '© 2026 معاذ آدم. جميع الحقوق محفوظة.',
       backToTop: 'العودة للأعلى',
 
@@ -649,6 +653,79 @@
       layoutSwitchers();
     });
   });
+
+  /* ------------------------------------------------------------------------
+     Project Image Lightbox (projects images only)
+  ------------------------------------------------------------------------ */
+  const lightbox = document.getElementById('project-lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  const lightboxCloseBtn = document.getElementById('lightbox-close');
+  let lightboxOpener = null;
+
+  function openLightbox(viewport) {
+    if (!lightbox || !lightboxImg || !lightboxCloseBtn) return;
+    const activeImg = viewport.querySelector('.project-preview.is-active img');
+    if (!activeImg) return;
+
+    const src = activeImg.currentSrc || activeImg.src;
+    if (!src) return;
+
+    const card = viewport.closest('.project-card');
+    const title = card ? card.querySelector('.project-card__title')?.textContent.trim() : '';
+    const activeView = card ? card.querySelector('.view-btn.is-active')?.textContent.trim() : '';
+    const caption = title && activeView ? `${title} — ${activeView}` : activeImg.alt || '';
+
+    lightboxOpener = viewport;
+    lightboxImg.src = src;
+    lightboxImg.alt = activeImg.alt || caption;
+    if (lightboxCaption) lightboxCaption.textContent = caption;
+
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => lightboxCloseBtn.focus());
+  }
+
+  function closeLightbox() {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    document.body.style.overflow = '';
+    if (lightboxImg) lightboxImg.removeAttribute('src');
+    if (lightboxOpener) {
+      lightboxOpener.focus();
+      lightboxOpener = null;
+    }
+  }
+
+  document.querySelectorAll('.browser-frame__viewport').forEach((viewport) => {
+    viewport.addEventListener('click', () => openLightbox(viewport));
+    viewport.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(viewport);
+      }
+    });
+  });
+
+  if (lightboxCloseBtn) {
+    lightboxCloseBtn.addEventListener('click', closeLightbox);
+  }
+
+  if (lightbox) {
+    lightbox.querySelectorAll('[data-lightbox-close]').forEach((el) => {
+      el.addEventListener('click', closeLightbox);
+    });
+
+    lightbox.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeLightbox();
+      } else if (e.key === 'Tab' && lightboxCloseBtn) {
+        e.preventDefault();
+        lightboxCloseBtn.focus();
+      }
+    });
+  }
 
   /* ------------------------------------------------------------------------
      Segmented switcher — sliding thumb follows the active button
